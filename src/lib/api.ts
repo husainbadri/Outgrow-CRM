@@ -130,7 +130,7 @@ function toDatabaseLeadUpdate(updates: Partial<Lead>) {
 const STORAGE_KEY = "meta_leads_apps_script_url";
 
 const DEFAULT_URL =
-  "https://script.google.com/macros/s/AKfycbxf2PZZ13u1SeUb4s-Zd4Ew1n7ruM57Q2o2TM9I5RGwSvIPlBXMia-_YvY62g4Zkk_j/exec";
+  "https://script.google.com/macros/s/AKfycbw3zVmQYilaBtrlnZ5Jb17p_fBptJzHrdrGG7MZSPKqyVMORYSVPfkVKDCmrF1XatA7/exec";
 
 export function getScriptUrl(): string {
   return localStorage.getItem(STORAGE_KEY) || DEFAULT_URL;
