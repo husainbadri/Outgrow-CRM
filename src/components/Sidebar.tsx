@@ -32,7 +32,7 @@ export default function Sidebar() {
       <div className="flex items-center justify-center border-b border-secondary min-h-[70px] px-4">
         <img
           src={logo}
-          alt="BuildVick"
+          alt="Outgrow CRM"
           className={cx(
             "object-contain rounded-lg transition-all duration-300",
             collapsed ? "h-10 w-10" : "h-14 w-auto",

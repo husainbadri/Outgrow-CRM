@@ -67,7 +67,7 @@ export default function App() {
 
   const pageTitle =
     currentPage === "leads"
-      ? "BuildVick Leads"
+      ? "Outgrow CRM · Leads"
       : currentPage.charAt(0).toUpperCase() + currentPage.slice(1);
 
   let pageContent: React.ReactNode;
@@ -206,7 +206,7 @@ export default function App() {
 
           <footer className="flex items-center justify-center gap-1.5 pt-2 pb-4 text-xs text-tertiary">
             <span>Powered by</span>
-            <img src={logo} alt="BuildVick" className="h-4 w-auto opacity-90" />
+            <img src={logo} alt="Outgrow CRM" className="h-4 w-auto opacity-90" />
           </footer>
         </div>
       </main>

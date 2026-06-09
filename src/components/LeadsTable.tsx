@@ -401,7 +401,7 @@ export default function LeadsTable({ leads, onChange, loading }: Props) {
         <TableCard.Header
           title="All leads"
           badge={filtered.length}
-          description="A clean operating view for BuildVick leads. Edit outcomes, follow-ups, ownership, and notes inline."
+          description="A clean operating view for Outgrow CRM leads. Edit outcomes, follow-ups, ownership, and notes inline."
           contentTrailing={
             <div className="flex flex-wrap items-center gap-2">
               <Input
