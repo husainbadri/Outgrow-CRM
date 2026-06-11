@@ -24,6 +24,7 @@ export default function App() {
   const [error, setError] = useState<string | null>(null);
   const [lastSync, setLastSync] = useState<Date | null>(null);
   const [currentPage, setCurrentPage] = useState(getPageFromHash);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
 
   useEffect(() => {
     const onHashChange = () => {
@@ -95,10 +96,13 @@ export default function App() {
   }
 
   return (
-    <div className="flex h-screen overflow-hidden bg-primary text-primary antialiased">
-      <Sidebar />
+    <div className="flex min-h-screen bg-primary text-primary antialiased">
+      <Sidebar collapsed={sidebarCollapsed} onCollapsedChange={setSidebarCollapsed} />
 
-      <main className="flex-1 min-w-0 overflow-y-auto bg-primary">
+      <main
+        className="min-w-0 flex-1 bg-primary transition-[padding] duration-300 ease-out"
+        style={{ paddingLeft: typeof window !== "undefined" && window.innerWidth >= 1024 ? (sidebarCollapsed ? 72 : 256) : 0 }}
+      >
         <header className="sticky top-0 z-30 flex items-center justify-between gap-4 border-b border-secondary bg-secondary/60 px-6 py-4 shadow-xs backdrop-blur-xl">
           <div className="min-w-0">
             <div className="flex items-center gap-2 text-xs text-tertiary">

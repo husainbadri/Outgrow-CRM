@@ -66,12 +66,21 @@ function NavLink({
       {item.locked && !collapsed && (
         <Lock01 className="ml-auto size-3.5 text-brand" />
       )}
+
+      {collapsed && active && (
+        <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-brand" />
+      )}
     </a>
   );
 }
 
-export default function Sidebar() {
-  const [collapsed, setCollapsed] = useState(false);
+export default function Sidebar({
+  collapsed,
+  onCollapsedChange,
+}: {
+  collapsed: boolean;
+  onCollapsedChange: (v: boolean) => void;
+}) {
   const [showSignOutConfirm, setShowSignOutConfirm] = useState(false);
   const hash = window.location.hash.replace("#", "") || "/leads";
 
@@ -84,9 +93,11 @@ export default function Sidebar() {
   return (
     <>
       <aside
+        style={{
+          width: collapsed ? 72 : 256,
+        }}
         className={cx(
           "fixed left-0 top-0 z-40 flex h-screen flex-col border-r border-secondary bg-primary_alt transition-[width] duration-300 ease-out",
-          collapsed ? "w-[72px]" : "w-64",
         )}
       >
         <div
@@ -148,7 +159,7 @@ export default function Sidebar() {
 
           <div className="mt-1 pt-2 border-t border-secondary">
             <button
-              onClick={() => setCollapsed(!collapsed)}
+              onClick={() => onCollapsedChange(!collapsed)}
               title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
               className={cx(
                 "flex items-center gap-3 rounded-xl text-sm font-medium text-tertiary transition-all duration-200 hover:bg-primary_hover hover:text-primary",
