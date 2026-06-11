@@ -170,7 +170,7 @@ export async function fetchLeads(): Promise<Lead[]> {
   let supabaseLeads: Lead[] = [];
   try {
     const { data, error } = await supabase
-      .from("leads")
+      .from("outgrow_leads")
       .select("*")
       .order("created_at", { ascending: false });
     if (!error && data) {
@@ -234,7 +234,8 @@ export async function addLead(lead: {
   status?: string;
 }): Promise<Lead> {
   const { data, error } = await supabase
-    .from("leads")
+    .from("outgrow_leads")
+
     .insert({
       name: lead.name,
       email: lead.email,
@@ -271,7 +272,7 @@ export async function updateLead(
       updated_at: new Date().toISOString(),
     };
     const { data, error } = await supabase
-      .from("leads")
+      .from("outgrow_leads")
       .insert(insertPayload)
       .select()
       .single();
@@ -280,7 +281,8 @@ export async function updateLead(
   }
 
   const { data, error } = await supabase
-    .from("leads")
+    .from("outgrow_leads")
+
     .update({
       ...payload,
       updated_at: new Date().toISOString(),
@@ -297,6 +299,6 @@ export async function deleteLead(id: string): Promise<void> {
   if (id.startsWith("sheet-")) {
     return;
   }
-  const { error } = await supabase.from("leads").delete().eq("id", id);
+  const { error } = await supabase.from("outgrow_leads").delete().eq("id", id);
   if (error) throw new Error(error.message);
 }
